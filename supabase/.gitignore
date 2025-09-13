@@ -1,0 +1,15 @@
+# Supabase
+.branches
+.temp
+.env.local
+logs
+
+# Volume data
+volumes/
+data/
+
+# Environment files
+.env
+.env.local
+.env.staging
+.env.production

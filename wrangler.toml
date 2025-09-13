@@ -1,0 +1,81 @@
+name = "todo-app-backend"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Development environment
+[env.development]
+name = "todo-app-backend-dev"
+vars = { 
+  ENVIRONMENT = "development",
+  CORS_ORIGIN = "http://localhost:3000,http://localhost:19000"
+}
+
+[[env.development.kv_namespaces]]
+binding = "REDIS"
+id = "development_kv_namespace_id"
+
+[[env.development.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "todo-app-storage-dev"
+
+[[env.development.durable_objects.bindings]]
+name = "WEBSOCKET_HIBERNATION"
+class_name = "WebSocketHibernatableActor"
+
+# Staging environment
+[env.staging]
+name = "todo-app-backend-staging"
+vars = { 
+  ENVIRONMENT = "staging",
+  CORS_ORIGIN = "https://staging.todoapp.com"
+}
+
+[[env.staging.kv_namespaces]]
+binding = "REDIS"
+id = "staging_kv_namespace_id"
+
+[[env.staging.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "todo-app-storage-staging"
+
+[[env.staging.durable_objects.bindings]]
+name = "WEBSOCKET_HIBERNATION"
+class_name = "WebSocketHibernatableActor"
+
+# Production environment
+[env.production]
+name = "todo-app-backend"
+vars = { 
+  ENVIRONMENT = "production",
+  CORS_ORIGIN = "https://todoapp.com,https://admin.todoapp.com"
+}
+
+[[env.production.kv_namespaces]]
+binding = "REDIS"
+id = "production_kv_namespace_id"
+
+[[env.production.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "todo-app-storage"
+
+[[env.production.durable_objects.bindings]]
+name = "WEBSOCKET_HIBERNATION"
+class_name = "WebSocketHibernatableActor"
+
+# Durable Objects migrations
+[[migrations]]
+tag = "v1"
+new_classes = ["WebSocketHibernatableActor"]
+
+# Analytics
+[analytics_engine_datasets]
+binding = "ANALYTICS"
+
+# Secrets (to be set via wrangler secret put)
+# JWT_SECRET
+# DATABASE_URL
+# GOOGLE_CLIENT_ID
+# GOOGLE_CLIENT_SECRET
+# GITHUB_CLIENT_ID
+# GITHUB_CLIENT_SECRET
